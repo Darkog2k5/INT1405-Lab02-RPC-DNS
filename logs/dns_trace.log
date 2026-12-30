@@ -1,0 +1,47 @@
+====================================================================================
+PART 1: HIERARCHICAL DNS RESOLUTION TRACE (Root -> TLD .vn -> Auth ptithcm.edu.vn)
+====================================================================================
+
+--- Case 1.1: A Record (Iterative) ---
+DNS Query: rpc.service.ptithcm.edu.vn. | Type: A | Mode: ITERATIVE
+Status   : NOERROR
+Trace:
+  [Step 01 | ITERATIVE] LocalResolver -> a.root-servers.net. (198.41.0.4) | Q: rpc.service.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.vn. (127.0.0.10) (0.01 ms)
+  [Step 02 | ITERATIVE] LocalResolver -> ns1.vn. (127.0.0.10) | Q: rpc.service.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.ptithcm.edu.vn. (127.0.0.20) (0.01 ms)
+  [Step 03 | ITERATIVE] LocalResolver -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: rpc.service.ptithcm.edu.vn. (A) => ANSWER: 127.0.0.1 (0.03 ms)
+Answers:
+  rpc.service.ptithcm.edu.vn.    300    IN A      127.0.0.1
+
+--- Case 1.2: CNAME Alias Chain (Recursive) ---
+DNS Query: api.ptithcm.edu.vn. | Type: A | Mode: RECURSIVE
+Status   : NOERROR
+Trace:
+  [Step 01 | RECURSIVE] ClientStub -> a.root-servers.net. (198.41.0.4) | Q: api.ptithcm.edu.vn. (A) => FORWARD: Forwarding to ns1.vn. (127.0.0.10) (0.00 ms)
+  [Step 02 | RECURSIVE] a.root-servers.net. -> ns1.vn. (127.0.0.10) | Q: api.ptithcm.edu.vn. (A) => FORWARD: Forwarding to ns1.ptithcm.edu.vn. (127.0.0.20) (0.00 ms)
+  [Step 03 | RECURSIVE] ns1.vn. -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: api.ptithcm.edu.vn. (A) => CNAME: Alias -> rpc.service.ptithcm.edu.vn. (resolving recursively) (0.00 ms)
+  [Step 04 | RECURSIVE] ns1.ptithcm.edu.vn. -> a.root-servers.net. (198.41.0.4) | Q: rpc.service.ptithcm.edu.vn. (A) => FORWARD: Forwarding to ns1.vn. (127.0.0.10) (0.00 ms)
+  [Step 05 | RECURSIVE] a.root-servers.net. -> ns1.vn. (127.0.0.10) | Q: rpc.service.ptithcm.edu.vn. (A) => FORWARD: Forwarding to ns1.ptithcm.edu.vn. (127.0.0.20) (0.00 ms)
+  [Step 06 | RECURSIVE] ns1.vn. -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: rpc.service.ptithcm.edu.vn. (A) => ANSWER: 127.0.0.1 (0.00 ms)
+Answers:
+  api.ptithcm.edu.vn.            300    IN CNAME  rpc.service.ptithcm.edu.vn.
+  rpc.service.ptithcm.edu.vn.    300    IN A      127.0.0.1
+
+--- Case 1.3: MX Record (Iterative) ---
+DNS Query: ptithcm.edu.vn. | Type: MX | Mode: ITERATIVE
+Status   : NOERROR
+Trace:
+  [Step 01 | ITERATIVE] LocalResolver -> a.root-servers.net. (198.41.0.4) | Q: ptithcm.edu.vn. (MX) => REFERRAL: Delegate to ns1.vn. (127.0.0.10) (0.00 ms)
+  [Step 02 | ITERATIVE] LocalResolver -> ns1.vn. (127.0.0.10) | Q: ptithcm.edu.vn. (MX) => REFERRAL: Delegate to ns1.ptithcm.edu.vn. (127.0.0.20) (0.00 ms)
+  [Step 03 | ITERATIVE] LocalResolver -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: ptithcm.edu.vn. (MX) => ANSWER: 10 mail.ptithcm.edu.vn. (0.00 ms)
+Answers:
+  ptithcm.edu.vn.                3600   IN MX     10 mail.ptithcm.edu.vn.
+
+--- Case 1.4: Non-Existent Domain - NXDOMAIN (Iterative) ---
+DNS Query: unknown.ptithcm.edu.vn. | Type: A | Mode: ITERATIVE
+Status   : NXDOMAIN
+Trace:
+  [Step 01 | ITERATIVE] LocalResolver -> a.root-servers.net. (198.41.0.4) | Q: unknown.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.vn. (127.0.0.10) (0.00 ms)
+  [Step 02 | ITERATIVE] LocalResolver -> ns1.vn. (127.0.0.10) | Q: unknown.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.ptithcm.edu.vn. (127.0.0.20) (0.00 ms)
+  [Step 03 | ITERATIVE] LocalResolver -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: unknown.ptithcm.edu.vn. (A) => NXDOMAIN: Domain not found (0.00 ms)
+Answers:
+  (none)

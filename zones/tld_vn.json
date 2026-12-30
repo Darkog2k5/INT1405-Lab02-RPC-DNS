@@ -1,0 +1,19 @@
+{
+  "zone": "vn.",
+  "nameserver": "ns1.vn.",
+  "ip": "127.0.0.10",
+  "records": [
+    {
+      "name": "ptithcm.edu.vn.",
+      "type": "NS",
+      "value": "ns1.ptithcm.edu.vn.",
+      "ttl": 86400
+    },
+    {
+      "name": "ns1.ptithcm.edu.vn.",
+      "type": "A",
+      "value": "127.0.0.20",
+      "ttl": 86400
+    }
+  ]
+}

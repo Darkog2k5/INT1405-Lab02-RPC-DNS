@@ -1,0 +1,26 @@
+====================================================================================
+PART 2: RPC CLIENT-SERVER STUB OVER DNS-RESOLVED ENDPOINT (JSON-RPC / TCP)
+====================================================================================
+[18:36:16.919] [RPC-SERVER] Listening on 127.0.0.1:9000 (methods: add, divide, echo, get_student_info, slow_task)
+
+[RPC-CLIENT] Resolved 'api.ptithcm.edu.vn' via DNS -> 127.0.0.1:9000 (CNAME -> rpc.service.ptithcm.edu.vn -> 127.0.0.1)
+
+--- Case 2.1: RPC Success - add(15, 27) ---
+[RPC-CLIENT] Result: 42
+
+--- Case 2.2: RPC Success - divide(100, 4) ---
+[RPC-CLIENT] Result: 25.0
+
+--- Case 2.3: RPC Success - get_student_info('N23DCCN034') ---
+[RPC-CLIENT] Result: {'student_id': 'N23DCCN034', 'full_name': 'Pham Tuan Kiet', 'email': 'n23dccn034@student.ptithcm.edu.vn', 'course': 'INT1405 - Distributed Systems'}
+
+--- Case 2.4: RPC Error - Invalid Params: divide(10, 0) ---
+[RPC-CLIENT] Caught expected RPCError(-32602): Division by zero is not allowed
+
+--- Case 2.5: RPC Error - Method Not Found: multiply(3, 4) ---
+[RPC-CLIENT] Caught expected RPCError(-32601): Method 'multiply' not found
+
+--- Case 2.6: RPC Timeout Handling - slow_task(1.2s) with timeout=0.3s ---
+[RPC-CLIENT] Caught expected TimeoutError (server took longer than 0.3s)
+
+[18:36:17.279] [RPC-SERVER] Server stopped.

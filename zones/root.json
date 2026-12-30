@@ -1,0 +1,19 @@
+{
+  "zone": ".",
+  "nameserver": "a.root-servers.net.",
+  "ip": "198.41.0.4",
+  "records": [
+    {
+      "name": "vn.",
+      "type": "NS",
+      "value": "ns1.vn.",
+      "ttl": 172800
+    },
+    {
+      "name": "ns1.vn.",
+      "type": "A",
+      "value": "127.0.0.10",
+      "ttl": 172800
+    }
+  ]
+}

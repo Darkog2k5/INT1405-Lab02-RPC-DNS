@@ -1,0 +1,55 @@
+{
+  "zone": "ptithcm.edu.vn.",
+  "nameserver": "ns1.ptithcm.edu.vn.",
+  "ip": "127.0.0.20",
+  "records": [
+    {
+      "name": "ptithcm.edu.vn.",
+      "type": "NS",
+      "value": "ns1.ptithcm.edu.vn.",
+      "ttl": 3600
+    },
+    {
+      "name": "ptithcm.edu.vn.",
+      "type": "MX",
+      "value": "10 mail.ptithcm.edu.vn.",
+      "ttl": 3600
+    },
+    {
+      "name": "mail.ptithcm.edu.vn.",
+      "type": "A",
+      "value": "127.0.0.25",
+      "ttl": 3600
+    },
+    {
+      "name": "rpc.service.ptithcm.edu.vn.",
+      "type": "A",
+      "value": "127.0.0.1",
+      "ttl": 300
+    },
+    {
+      "name": "_rpc._tcp.ptithcm.edu.vn.",
+      "type": "SRV",
+      "value": "0 5 9000 rpc.service.ptithcm.edu.vn.",
+      "ttl": 300
+    },
+    {
+      "name": "api.ptithcm.edu.vn.",
+      "type": "CNAME",
+      "value": "rpc.service.ptithcm.edu.vn.",
+      "ttl": 300
+    },
+    {
+      "name": "calc.ptithcm.edu.vn.",
+      "type": "CNAME",
+      "value": "api.ptithcm.edu.vn.",
+      "ttl": 300
+    },
+    {
+      "name": "web.ptithcm.edu.vn.",
+      "type": "A",
+      "value": "127.0.0.30",
+      "ttl": 600
+    }
+  ]
+}
