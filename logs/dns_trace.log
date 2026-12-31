@@ -8,7 +8,7 @@ Status   : NOERROR
 Trace:
   [Step 01 | ITERATIVE] LocalResolver -> a.root-servers.net. (198.41.0.4) | Q: rpc.service.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.vn. (127.0.0.10) (0.01 ms)
   [Step 02 | ITERATIVE] LocalResolver -> ns1.vn. (127.0.0.10) | Q: rpc.service.ptithcm.edu.vn. (A) => REFERRAL: Delegate to ns1.ptithcm.edu.vn. (127.0.0.20) (0.01 ms)
-  [Step 03 | ITERATIVE] LocalResolver -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: rpc.service.ptithcm.edu.vn. (A) => ANSWER: 127.0.0.1 (0.03 ms)
+  [Step 03 | ITERATIVE] LocalResolver -> ns1.ptithcm.edu.vn. (127.0.0.20) | Q: rpc.service.ptithcm.edu.vn. (A) => ANSWER: 127.0.0.1 (0.00 ms)
 Answers:
   rpc.service.ptithcm.edu.vn.    300    IN A      127.0.0.1
 

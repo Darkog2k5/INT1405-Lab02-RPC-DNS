@@ -1,26 +1,31 @@
 ====================================================================================
 PART 2: RPC CLIENT-SERVER STUB OVER DNS-RESOLVED ENDPOINT (JSON-RPC / TCP)
 ====================================================================================
-[18:36:16.919] [RPC-SERVER] Listening on 127.0.0.1:9000 (methods: add, divide, echo, get_student_info, slow_task)
+[10:06:13.951] [RPC-SERVER] Listening on 127.0.0.1:9000 (methods: add, divide, echo, get_student_info, slow_task)
 
 [RPC-CLIENT] Resolved 'api.ptithcm.edu.vn' via DNS -> 127.0.0.1:9000 (CNAME -> rpc.service.ptithcm.edu.vn -> 127.0.0.1)
 
 --- Case 2.1: RPC Success - add(15, 27) ---
+[10:06:13.975] [RPC-SERVER] id=1 client=127.0.0.1:55663 method=add params={'a': 15, 'b': 27} => OK (0.01 ms)
 [RPC-CLIENT] Result: 42
 
 --- Case 2.2: RPC Success - divide(100, 4) ---
+[10:06:13.990] [RPC-SERVER] id=2 client=127.0.0.1:55664 method=divide params={'a': 100, 'b': 4} => OK (0.02 ms)
 [RPC-CLIENT] Result: 25.0
 
 --- Case 2.3: RPC Success - get_student_info('N23DCCN034') ---
+[10:06:13.993] [RPC-SERVER] id=3 client=127.0.0.1:55665 method=get_student_info params={'student_id': 'N23DCCN034'} => OK (0.01 ms)
 [RPC-CLIENT] Result: {'student_id': 'N23DCCN034', 'full_name': 'Pham Tuan Kiet', 'email': 'n23dccn034@student.ptithcm.edu.vn', 'course': 'INT1405 - Distributed Systems'}
 
 --- Case 2.4: RPC Error - Invalid Params: divide(10, 0) ---
+[10:06:14.006] [RPC-SERVER] id=4 client=127.0.0.1:55666 method=divide params={'a': 10, 'b': 0} => ERR(-32602) (0.04 ms)
 [RPC-CLIENT] Caught expected RPCError(-32602): Division by zero is not allowed
 
 --- Case 2.5: RPC Error - Method Not Found: multiply(3, 4) ---
+[10:06:14.022] [RPC-SERVER] id=5 client=127.0.0.1:55667 method=multiply params={'a': 3, 'b': 4} => ERR(-32601) (0.01 ms)
 [RPC-CLIENT] Caught expected RPCError(-32601): Method 'multiply' not found
 
 --- Case 2.6: RPC Timeout Handling - slow_task(1.2s) with timeout=0.3s ---
 [RPC-CLIENT] Caught expected TimeoutError (server took longer than 0.3s)
 
-[18:36:17.279] [RPC-SERVER] Server stopped.
+[10:06:14.346] [RPC-SERVER] Server stopped.
